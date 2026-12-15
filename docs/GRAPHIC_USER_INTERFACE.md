@@ -800,4 +800,41 @@ before implementation begins.
 
 ---
 
+## 15. Audio & Effects Policy
+
+Kinly Care avoids celebratory effects and audio.
+
+### Explicitly Banned
+- Confetti
+- Particles / sparkles / star bursts
+- Fireworks
+- Floating hearts
+- Reward / achievement animations
+- Glow or shine effects
+- Bouncing / spring animations
+- Animated backgrounds
+- Background music
+- Sound effects / stings
+- Notification sounds
+
+### Allowed (Functional Polish Only)
+- Soft fade-ins (150–200ms, ease-out)
+- Gentle screen transitions
+- Bottom-sheet slide-up animations
+- Subtle button press feedback (opacity 0.92 / scale 0.98)
+- Quiet state change on claim (button fades out, "Taken by [Name]" fades in)
+
+### Marketing Only
+Decorative dots, organic shapes, soft blobs, sparkle marks, and warm illustrations may appear **outside the phone frame in posters and branding** — never inside the app UI.
+
+### The Dola Test
+> Imagine Mum opening Kinly Care after a difficult day.
+> Does `✨ Task Claimed! ✨` help? No.
+> Does `Taken by Dan` help? Yes.
+
+### Principle
+> The emotional experience comes from people helping each other, not from visual rewards.
+> If kindness needs confetti to feel meaningful, the design has failed. 🤍
+---
+
 **End of GRAPHIC_USER_INTERFACE**
