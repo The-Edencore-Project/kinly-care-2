@@ -1,4 +1,4 @@
-##Q
+## Q
 
 1. What if a task gets accepted but not finished or completed?
 2. Are reminders needed?
@@ -9,7 +9,7 @@
 
 🙏
 
-##A
+## A
 
 🤍 Careful Thought — 6 Important Questions
  
