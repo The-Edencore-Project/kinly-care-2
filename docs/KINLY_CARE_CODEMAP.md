@@ -1,7 +1,9 @@
 # 🗺️ Kinly Care — CODEMAP
 
-> **Version:** v1.0 (Frozen Consensus)  
-> **Status:** DeepSeek ✅ | Mico ✅ | Dan ⏳  
+> **Version:** v1.1 (Frozen Consensus)
+>
+> **Status:** DeepSeek ✅ | Mico ✅ | Dan ⏳
+>
 > **Tagline:** *Organise the care. Share the load.*
 
 ---
@@ -39,22 +41,30 @@ Everything else is secondary.
 
 - Tasks are offered to the circle.
 - Members voluntarily claim tasks.
-- No task ownership until claimed.
-- No assigning tasks to other people.
+- No ownership until claimed.
+- No assigning tasks to another person.
 
-## Excluded Features
-
-Explicitly out of scope for MVP:
+## Explicitly Excluded From MVP
 
 - Chat / messaging
-- Calendars / deadlines
+- Calendars
+- Due dates
+- Deadlines
+- Reminders
 - Push notifications
 - Medication tracking
 - Appointment management
-- Journals / photos / attachments
-- Gamification / points / badges
+- Journals
+- Photos
+- Attachments
 - AI features
-- Task categories / colours / icons
+- Gamification
+- Points
+- Badges
+- Leaderboards
+- Task categories
+- Task colours
+- Task icons
 - Task priority
 
 ---
@@ -68,28 +78,46 @@ Explicitly out of scope for MVP:
 | Backend | Supabase |
 | Database | PostgreSQL |
 | Sync | Polling (~4 seconds while active) |
-| Package Output | Android APK |
+| Local Storage | shared_preferences |
 | Build System | GitHub Actions |
 | Distribution | GitHub Releases |
-| Local Storage | shared_preferences |
-| Editing Workflow | GitHub Web on HarmonyOS MatePad |
+| Package Output | Android APK |
+| Repository | Private |
+| Development Device | HarmonyOS MatePad |
+
+## Cross-Platform Intent
+
+Android-first.
+
+iOS-ready from day one.
+
+One codebase.
+
+One design.
+
+Flutter remains platform-neutral.
+
+---
 
 ## Version Stability
 
-All critical versions must be pinned:
+Pin all critical versions:
 
 - Flutter SDK
 - Dart SDK
 - Supabase packages
-- Build Actions
+- GitHub Actions
+
+---
 
 ## Security
 
-- Supabase **anon key only** in client applications.
-- No service-role key in the app.
-- Supabase configuration injected during build.
-- Keys never committed to the repository.
-- Permissive RLS acceptable during private two-person MVP testing.
+- Supabase anon key only in client apps.
+- No service-role keys in application code.
+- Configuration injected via build process.
+- Keys stored in GitHub Secrets.
+- Keys never committed.
+- Permissive RLS acceptable during private MVP testing.
 
 ---
 
@@ -124,46 +152,58 @@ created_by_member_id
 created_by_name
 created_by_emoji
 
-claimed_by_member_id    # nullable
-claimed_by_name         # nullable
-claimed_by_emoji        # nullable
+claimed_by_member_id
+claimed_by_name
+claimed_by_emoji
 
 created_at
-claimed_at              # nullable
+claimed_at
 ```
 
 ## Snapshot Rule
 
-Names and emojis are stored on tasks at creation and claim time.
+Store display names and emojis on task creation and claim.
 
-This preserves history if a member:
+History must survive:
 
-- Changes display name
-- Changes emoji
-- Leaves the circle
+- Name changes
+- Emoji changes
+- Member departure
 
-If a claimed task owner leaves the circle, retain the claim snapshot on the task. Do not rewrite historical records.
+If a claimed member leaves:
+
+- Preserve claim history.
+- Never rewrite historical records.
 
 ---
 
 # 5. Future-Proof Activity Table
 
-## activity
+Included in v0.1 even if hidden.
 
-Included in v0.1 even if hidden from the UI.
+## activity
 
 ```text
 id
 circle_code
 member_id
-member_name      # snapshot
-action           # task_created | task_claimed | member_joined | member_left
-task_id          # nullable
-task_text        # nullable snapshot
+member_name
+action
+task_id
+task_text
 timestamp
 ```
 
-### Examples
+## Actions
+
+```text
+task_created
+task_claimed
+member_joined
+member_left
+```
+
+## Example Activity
 
 ```text
 Dan created "Buy Milk"
@@ -179,25 +219,26 @@ Dad created "Pick Up Prescription"
 
 1. Enter circle name.
 2. Generate unique six-digit code.
-3. Create creator member (display name + emoji).
-4. Save `member_id` and `circle_code` locally.
+3. Create creator member.
+4. Save local membership.
 5. Show Invite Code screen.
-6. Go to Hub.
+6. Open Hub.
 
 ## Join Circle
 
 1. Enter six-digit code.
 2. Choose display name.
-3. Choose emoji/avatar.
+3. Choose emoji.
 4. Create member record.
-5. Save `member_id` and `circle_code` locally.
+5. Save membership locally.
 6. Open Hub.
 
 ## Leave Circle
 
-1. Tap **Leave This Circle** from the People screen.
-2. Remove local member data.
-3. Return to Welcome screen.
+1. Open People screen.
+2. Tap Leave This Circle.
+3. Remove local membership.
+4. Return to Welcome.
 
 ---
 
@@ -205,14 +246,15 @@ Dad created "Pick Up Prescription"
 
 ## Screen 1 — Welcome
 
-Elements:
+### Elements
 
 - Heart logo
 - KINLY CARE
-- "Organise the care. Share the load."
-- Create Circle (orange pill)
-- Join Circle (sage pill)
-- Privacy line:
+- Tagline
+- Create Circle
+- Join Circle
+
+### Privacy Message
 
 ```text
 Private family circles.
@@ -221,28 +263,27 @@ Only invited members can join.
 
 Purpose:
 
-- Entry point only.
-- No onboarding complexity.
+Entry point only.
 
 ---
 
 ## Screen 2 — Invite Code
 
-Elements:
+### Elements
 
 - Circle avatar
 - Circle name
 - Large six-digit code
 - Copy Code button
 
-Message:
+### Message
 
 ```text
 Codes don't expire.
 Share carefully.
 ```
 
-Primary Action:
+### Primary Action
 
 ```text
 Go to Hub
@@ -252,49 +293,43 @@ Go to Hub
 
 ## Screen 3 — Family Hub
 
-Elements:
+### Elements
 
 - Circle name
 - Current user emoji
 - Gentle date line
 - Today / This Week toggle
 
-Input Prompt:
+### Task Input
 
 ```text
-What needs doing? Tap to add…
+What needs doing? Tap to add...
 ```
 
-### Task Row Rules
-
-#### Unclaimed
-
-Display:
+## Unclaimed Task
 
 ```text
 Task text
-Tiny creator avatar
+Creator avatar
 Creator name
 I'll do this
 ```
 
-#### Claimed
-
-Display:
+## Claimed Task
 
 ```text
 Task text
 Taken by [Name]
 ```
 
-### Empty State
+## Empty State
 
 ```text
 Nothing yet.
 What needs doing today?
 ```
 
-Bottom Navigation:
+## Bottom Navigation
 
 ```text
 People
@@ -302,21 +337,21 @@ People
 
 ---
 
-## Screen 4 — People in Circle
+## Screen 4 — People
 
-Elements:
+### Elements
 
 - Member avatars
 - Member names
-- Invite Code card
-- Share Code action
+- Invite code card
+- Share code action
 
-Self Management:
+### Self Management
 
 - Edit display name
 - Edit emoji
 
-Circle Management:
+### Circle Management
 
 ```text
 Leave This Circle
@@ -335,12 +370,12 @@ Reference:
 - Warm
 - Caring
 - Calm
+- Friendly
 - Readable
-- Family-focused
 
-## Primary Colours
+## Colour Palette
 
-```css
+```text
 Cream
 Soft Orange
 Sage Green
@@ -354,19 +389,38 @@ Warm Brown
 - Soft shadows
 - Generous spacing
 - Friendly illustrations
-- People-focused imagery
+- People-focused visuals
 
 ## Avoid
 
-- Medical aesthetics
+- Clinical medical styling
 - Corporate dashboards
-- Dense information layouts
+- Dense information
 - Sharp edges
-- Bright alert colours
+- Aggressive colours
 
 ---
 
-# 9. Release Workflow
+# 9. Platform Neutrality Rule
+
+All v0.1 code must assume future iOS support.
+
+## Permitted
+
+- Standard Flutter widgets
+- SafeArea
+- Platform-neutral layouts
+- Responsive sizing
+
+## Avoid
+
+- Android-specific APIs
+- Hardcoded Material-only assumptions
+- Platform-specific navigation unless essential
+
+---
+
+# 10. Release Workflow
 
 ```text
 GitHub Commit
@@ -388,149 +442,244 @@ Supports:
 - No local Android Studio
 - No local Flutter installation
 
-## Signing
+## APK Signing
 
-Use a fixed keystore stored in GitHub Secrets so APKs can be upgraded in place without uninstalling existing versions.
+Use a fixed keystore stored in GitHub Secrets.
+
+Allows upgrades without uninstalling.
 
 ---
 
-# 10. Success Criteria For MVP
+# 11. Success Criteria (MVP)
 
 Kinly Care v0.1 succeeds if:
 
 1. Two phones join the same circle.
 2. One member creates a task.
 3. Another member claims the task.
-4. The change appears on both devices.
-5. The experience feels warm, calm, and effortless.
+4. Changes sync correctly.
+5. Both devices display identical state.
+6. APK upgrades without data loss.
+7. Create → Claim → Sync works reliably across repeated tests.
+8. Experience feels warm, calm and effortless.
 
 ---
 
-# 11. Confirmed Defaults (v0.1)
+# 12. Confirmed Defaults (v0.1)
 
 | Item | Decision |
-|--------|--------|
+|---------|---------|
 | This Week definition | Rolling last 7 days |
 | Task lifecycle | Claim-only |
-| Task deletion | Creator may delete own unclaimed task |
-| APK signing | Fixed keystore in GitHub Secrets |
-| Repository visibility | Private |
-| Supabase configuration | GitHub Secrets + `--dart-define` |
+| Task deletion | Creator deletes own unclaimed task |
+| Repository | Private |
+| APK signing | Fixed keystore |
+| Supabase config | GitHub Secrets + dart-define |
 | Unclaiming | Not included |
 | Reassigning | Not included |
 | Completed states | Not included |
 
 ---
 
-# 12. Current Consensus
+# 13. Build Order
 
-✅ Product Scope
+## v0.1
 
-✅ Golden Rule #1
+Prove the care loop.
 
-✅ Golden Rule #2
+```text
+Create Circle
+      ↓
+Join Circle
+      ↓
+Add Task
+      ↓
+Claim Task
+      ↓
+Sync
+```
 
-✅ Flutter
+Nothing else matters until this works.
 
-✅ Supabase
+## v0.2
 
-✅ GitHub Actions + Releases
+Potential items:
 
-✅ Shared Circle Model
+- TestFlight
+- iOS build pipeline
+- Multi-circle switcher
+- Task release testing
 
-✅ Voluntary Task Claiming
+## v0.3+
 
-✅ Four-Screen MVP
+User-led feature expansion only.
 
-✅ Design Language
-
-✅ Snapshot Rule
-
-✅ Activity Table
-
-✅ All v0.1 Defaults
+No speculative features.
 
 ---
 
-## Status
+# 14. Future Candidate Features
+
+## Task Release
+
+Purpose:
+
+Allow a member to voluntarily return a claimed task.
+
+### Example
+
+```text
+Dan released "Pick up shopping"
+```
+
+### Principles
+
+- No blame
+- No pressure
+- No tracking
+- No metrics
+
+### Deferred Because
+
+v0.1 remains:
+
+```text
+Unclaimed
+Claimed
+```
+
+Release introduces a third state.
+
+Prove the loop first.
+
+---
+
+# 15. Circles Per Device
+
+## Decision
+
+Backend supports many circles.
+
+UI ships one active circle.
+
+## v0.1
+
+- Membership model supports multiple circles.
+- Single active circle.
+- No circle switcher UI.
+- Leaving active circle returns user to Welcome.
+
+## v0.2 Candidate
+
+Circle switcher screen.
+
+Status:
+
+DeepSeek ✅ | Mico ✅ | Dola ✅ | Dan ⏳
+
+---
+
+# 16. iOS Support (Future Candidate — v0.2)
+
+## Principle
+
+Flutter remains cross-platform.
+
+One codebase.
+
+One design.
+
+Multiple platforms.
+
+## v0.1 Strategy
+
+- Android APK only.
+- Core loop proven with two phones.
+- No platform-specific features unless absolutely required.
+- Keep all code iOS-ready.
+
+## iOS Readiness Requirements
+
+- Use SafeArea.
+- Avoid Android-only APIs.
+- Avoid Material assumptions.
+- Use platform-neutral widgets.
+
+## Future Build Options
+
+- GitHub Actions macOS runner
+- Codemagic
+- Xcode Cloud
+
+## Distribution
+
+- TestFlight preferred.
+- Apple Developer Program required (~$99/year).
+
+## CI Roadmap
+
+```text
+v0.1
+build-apk.yml
+
+v0.2
+build-ios.yml
+```
+
+Evaluate Codemagic only if iOS testing becomes active.
+
+## Recommended Sequence
+
+```text
+Android Proof
+      ↓
+Android Polish
+      ↓
+iOS TestFlight
+```
+
+Status:
+
+DeepSeek ✅ | Mico ✅ | Dan ⏳
+
+---
+
+# 17. Current Consensus
+
+✅ Product scope frozen
+
+✅ Four-screen MVP
+
+✅ Flutter + Supabase
+
+✅ Shared family circles
+
+✅ Voluntary task claiming
+
+✅ Snapshot history rule
+
+✅ Activity table
+
+✅ Android-first workflow
+
+✅ iOS-ready codebase
+
+✅ GitHub Actions release pipeline
+
+✅ All v0.1 defaults confirmed
+
+---
+
+# Status
 
 **Approved and Frozen**
 
-Target file:
+Target:
 
 ```text
 docs/KINLY_CARE_CODEMAP.md
 ```
----
-
-# 13. Future Candidate Features (Not in v0.1)
-
-These are intentionally **not built for v0.1**. They may be evaluated after real 2-person MVP testing.
-
-## Task Release
-
-**Purpose:** Allow a member to voluntarily return a claimed task to the shared pool if their capacity changes.
-
-**Potential wording:**
-- Action: "I can't do this right now"
-- Activity: `Dan released "Pick up shopping"`
-
-**Principle:**
-- No blame
-- No pressure
-- No warnings
-- No metrics or tracking
-
-**Status:** Evaluate after MVP testing (v0.2 candidate)
-
-**Why deferred:**
-- v0.1 remains claim-only: `Unclaimed` / `Claimed`.
-- Adding release introduces a third state and extra UI/logic before the core `Create → Claim → See` loop is proven.
-- Don't solve problems before they appear.
 
 ---
 
-# 14. Reaffirmed Exclusions (from Dola review)
-
-Locked for v0.1:
-- No reminders
-- No task grouping / categories
-- No points
-- No leaderboards
-- No gamification
-
-Care is not a competition. 🤍
-
-# 15. Circles per Device (v1.1 clarification — scope unchanged)
-
-Decision: **Option B — backend prepared for many, UI ships one active circle.**
-
-- Schema supports unlimited memberships per device (no SQL change).
-- v0.1 local storage: membership list + `active_circle_code` pointer (single item in practice).
-- v0.1 UI: one active circle at a time. No circle switcher screen.
-- Leave This Circle removes that membership and returns to Welcome.
-- v0.2 candidate: in-app circle switcher for users managing multiple care circles.
-
-Status: Deepseek ✅ | Mico ✅ | Dola ✅ (philosophy preserved) | Dan ⏳
----
-
-**End of CODEMAP**
-
-# 16. iOS Support (Future Candidate — v0.2)
-
-- Flutter codebase is cross-platform: one design, one codebase.
-- v0.1 ships Android APK only to prove the core loop with two phones.
-- No platform-specific features permitted in v0.1 unless required for core functionality.
-- v0.1 code kept iOS-ready from day one:
-  - Respect SafeArea.
-  - Avoid Android-only APIs.
-  - Avoid hardcoded Material assumptions.
-  - Use platform-neutral Flutter widgets where possible.
-- v0.2 candidate: iOS build via GitHub Actions macOS runner / Codemagic / Xcode Cloud + TestFlight for 2-person testing.
-- Requires Apple Developer Program (~$99/yr).
-- CI plan: `build-apk.yml` now; separate `build-ios.yml` later.
-  Evaluate Codemagic only when iOS enters active testing.
-
-Sequence: Android Proof → Android Polish → iOS TestFlight.
-
-Status: Deepseek ✅ | Mico ✅ | Dan ⏳
+**End of CODEMAP v1.1** 🤍
