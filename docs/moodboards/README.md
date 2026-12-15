@@ -1,6 +1,6 @@
 ## Moodboards go in this folder.
 
-Moodboards are GUIs that are for visual reference that have been generated as jpegs or pngs. 
+Moodboards are GUI designs that are for visual reference that have been generated as jpegs or pngs. 
 
 They are not part of the build. 
 
