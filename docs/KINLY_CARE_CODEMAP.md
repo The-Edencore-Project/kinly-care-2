@@ -500,6 +500,18 @@ Locked for v0.1:
 - No gamification
 
 Care is not a competition. 🤍
+
+# 15. Circles per Device (v1.1 clarification — scope unchanged)
+
+Decision: **Option B — backend prepared for many, UI ships one active circle.**
+
+- Schema supports unlimited memberships per device (no SQL change).
+- v0.1 local storage: membership list + `active_circle_code` pointer (single item in practice).
+- v0.1 UI: one active circle at a time. No circle switcher screen.
+- Leave This Circle removes that membership and returns to Welcome.
+- v0.2 candidate: in-app circle switcher for users managing multiple care circles.
+
+Status: Deepseek ✅ | Mico ✅ | Dola ✅ (philosophy preserved) | Dan ⏳
 ---
 
 **End of CODEMAP**
