@@ -1,7 +1,7 @@
 # 💛 Kinly Care — MONETIZATION_MAP
 
 > **Version:** v1.0 (Frozen Consensus)
-> **Status:** DeepSeek ✅ | Dola ✅ | Mico ✅ | Dan ⏳
+> **Status:** DeepSeek ✅ | Dola ✅ | Mico ✅ | Director ✅
 > **Aligned To:** `docs/KINLY_CARE_CODEMAP.md`
 > **Purpose:** Define how Kinly Care may sustain itself without compromising trust, privacy, simplicity, or the core philosophy of care.
 > **Tagline:** *Organise the care. Share the load.*
