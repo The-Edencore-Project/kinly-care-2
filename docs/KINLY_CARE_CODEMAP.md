@@ -461,7 +461,45 @@ Target file:
 ```text
 docs/KINLY_CARE_CODEMAP.md
 ```
+---
 
+# 13. Future Candidate Features (Not in v0.1)
+
+These are intentionally **not built for v0.1**. They may be evaluated after real 2-person MVP testing.
+
+## Task Release
+
+**Purpose:** Allow a member to voluntarily return a claimed task to the shared pool if their capacity changes.
+
+**Potential wording:**
+- Action: "I can't do this right now"
+- Activity: `Dan released "Pick up shopping"`
+
+**Principle:**
+- No blame
+- No pressure
+- No warnings
+- No metrics or tracking
+
+**Status:** Evaluate after MVP testing (v0.2 candidate)
+
+**Why deferred:**
+- v0.1 remains claim-only: `Unclaimed` / `Claimed`.
+- Adding release introduces a third state and extra UI/logic before the core `Create → Claim → See` loop is proven.
+- Don't solve problems before they appear.
+
+---
+
+# 14. Reaffirmed Exclusions (from Dola review)
+
+Locked for v0.1:
+- No reminders
+- No task grouping / categories
+- No points
+- No leaderboards
+- No gamification
+
+Care is not a competition. 🤍
 ---
 
 **End of CODEMAP**
