@@ -109,3 +109,20 @@ Kinly Care is **pull-based**: tasks sit in a shared pool. You take one only when
 > *Kinly Care isn't about managing care. It's about family showing up for each other — gently, voluntarily, and without guilt.*
 
 **Build it simple. Keep it kind.** ✨
+
+---
+
+## 📚 Documentation
+
+The single sources of truth for Kinly Care 2:
+
+| Document | Purpose |
+|---|---|
+| [`docs/KINLY_CARE_CODEMAP.md`](docs/KINLY_CARE_CODEMAP.md) | Frozen architecture, scope, data model, MVP defaults, and roadmap (v1.3) |
+| [`docs/GRAPHIC_USER_INTERFACE.md`](docs/GRAPHIC_USER_INTERFACE.md) | Official palette, typography, shapes, components, and audio/effects policy |
+| [`docs/AVATAR_CODEMAP.md`](docs/AVATAR_CODEMAP.md) | Avatar sprite spec, naming, sizes, and snapshot rules |
+| [`docs/STORIES_3.md`](docs/STORIES_3.md) | Product stories from three lenses: mechanics (DeepSeek), family structure (Mico), feeling (Dola) |
+| [`docs/FILE_STRUCTURE.md`](docs/FILE_STRUCTURE.md) | Repository layout and architectural rules |
+| [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | Version history |
+
+> If anything conflicts with the CODEMAP, **the CODEMAP wins**.
