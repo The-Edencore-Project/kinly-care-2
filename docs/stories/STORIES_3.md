@@ -6,7 +6,7 @@ Here's docs/STORIES_3.md — three lenses, three voices, one product. Each AI te
 > **Version:** v1.0
 > **Aligned To:** `docs/KINLY_CARE_CODEMAP.md` (v1.3) & `docs/AVATAR_CODEMAP.md` (v1.0)
 > **Purpose:** Demonstrate different uses of Kinly Care through three lenses — mechanics, structure, and feeling.
-> **Status:** Deepseek ✅ | Mico ✅ | Dola ✅ | Dan ⏳
+> **Status:** Deepseek ✅ | Mico ✅ | Dola ✅ | Director ✅
 
 ---
 
