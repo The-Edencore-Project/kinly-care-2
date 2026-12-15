@@ -693,3 +693,20 @@ Once Mico/Dola sign off on v1.3, the frozen CODEMAP includes completion and the 
 > **Create → Claim → Done → Quiet History** 🤍
 
 — **Deepseek@kinly-care**
+
+# 18. Today / This Week Semantics (v1.4 clarification)
+
+Decision:
+- Active tasks (`done_at IS NULL`) are always visible in both views.
+- Tasks never disappear because of age.
+- **Today** = all active tasks (unclaimed + claimed), regardless of creation date.
+- **This Week** = all active tasks + a muted "Done this week" list (rolling last 7 days).
+- **History** = full quiet archive of all completed tasks.
+- No due dates, no deadlines, no overdue states.
+
+Rationale:
+- Tasks have no due dates by design.
+- Story 20 (The Slow Reader) requires tasks to remain visible until tended.
+- Rolling 7 days applies only to completed tasks in This Week view.
+
+Status: Deepseek ✅ | Mico ⏳ | Dola ✅ | Dan ⏳
