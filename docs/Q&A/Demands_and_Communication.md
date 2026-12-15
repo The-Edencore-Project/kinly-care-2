@@ -1,8 +1,8 @@
-## Q
+## Q:
 1. How does the app on everyone's phones communicate without a cloud? 
 2. How do we stop over demanding members who write stupid amounts of tasks or requests per day?
 
-## A
+## A:
 
 Those are actually **excellent questions**, Director. 🤍
 
