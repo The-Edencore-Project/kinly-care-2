@@ -1,33 +1,9 @@
-Mico’s STORIES_2 exposes a real gap — and a good one to catch before coding. 🤍
-
-Without a Done state, the Hub slowly fills with Taken by [Name] tasks forever. That breaks the quiet promise of the board: the board should reflect reality. If the GP was called and the turkey collected, those tasks should leave the active list.
-
-Verdict: Option B — Available → Taken by [Name] → Done
-
-· ✅ Done is in v0.1 — extremely lightweight, no celebration
-· 🟡 Task Release stays v0.2 — no third release state yet
-· ✅ Only the claimer sees Done — one quiet action
-· ✅ Done tasks leave the active board immediately
-· ✅ Quiet History — plain-text bottom sheet: Buy milk — Done by Dan (no stats, counters, streaks, badges)
-· ✅ No sound, no confetti, no animation reward — matches Section 14 audio/effects policy
-· ✅ Golden Rule #1 stays intact — tasks remain plain text; Done is an action label, not an icon/category
-
-Schema / service implications (tiny)
-
-· tasks: add done_at timestamptz null
-· Active board query: done_at IS NULL
-· History query: done_at IS NOT NULL, ordered desc
-· activity.action: add task_done (and task_deleted for creator delete)
-· “Done by [Name]” uses the existing claimed_by_* snapshot — no extra snapshot needed in v0.1
-
----
-
-docs/KINLY_CARE_CODEMAP.md — v1.3 (copy-paste)
+No problem — here is the complete, restored docs/KINLY_CARE_CODEMAP.md (v1.4, incorporating all agreed decisions through Task Completion + Quiet History + Today/This Week clarification + backlog candidates). Copy the whole block and paste it over the file.
 
 ```markdown
 # 🗺️ Kinly Care — CODEMAP
 
-> **Version:** v1.3 (Frozen Consensus)
+> **Version:** v1.4 (Frozen Consensus + Today/This Week Clarification)
 > **Status:** DeepSeek ✅ | Mico ✅ | Dola ✅ | Dan ⏳
 > **Tagline:** *Organise the care. Share the load.*
 
@@ -36,6 +12,7 @@ docs/KINLY_CARE_CODEMAP.md — v1.3 (copy-paste)
 - **v1.1** — Circles per device clarification (Option B: backend many, UI one active)
 - **v1.2** — iOS deferred to v0.2; audio & effects policy locked; reaffirmed exclusions
 - **v1.3** — Task completion (`Done`) + quiet History added; Task Release remains v0.2
+- **v1.4** — Today / This Week semantics clarified; Task Clarification/Editing added as v0.2 candidate
 
 ---
 
@@ -236,7 +213,7 @@ Complete Task
 2. Claimer taps quiet Done on their claimed task.
 3. Task leaves the active board immediately on both devices.
 4. Activity logs task_done.
-5. Completed task appears in quiet History.
+5. Completed task appears in quiet History (and muted "Done this week" in This Week view).
 
 Delete Unclaimed Task
 
@@ -483,7 +460,7 @@ Kinly Care v0.1 succeeds if:
 11. Confirmed Defaults (v0.1)
 
 Item Decision
-This Week definition Rolling last 7 days
+This Week definition Rolling last 7 days (for completed tasks in This Week view)
 Task lifecycle Claim → Done (quiet completion)
 Task deletion Creator may delete own unclaimed task
 Completed state Included: Done leaves active board; stored for History
@@ -491,9 +468,9 @@ Quiet History Included: plain-text sheet, no stats/counters
 APK signing Fixed keystore in GitHub Secrets
 Repository visibility Private
 Supabase configuration GitHub Secrets + --dart-define
-Unclaiming Not included
+Unclaiming / Task Release Not included (v0.2 candidate)
 Reassigning Not included
-Task Release v0.2 candidate
+Task editing / clarification Not included (v0.2 candidate; v0.1 uses creator delete + re-add)
 
 ---
 
@@ -533,11 +510,13 @@ Task Release v0.2 candidate
 
 ✅ iOS Deferred to v0.2
 
+✅ Today / This Week Semantics
+
 ---
 
 Status
 
-Approved and Frozen (v1.3)
+Approved and Frozen (v1.4)
 
 Target file:
 
@@ -574,6 +553,21 @@ Why deferred:
 · v0.1 lifecycle is Available → Taken by [Name] → Done.
 · Release introduces an extra state/action before the core loop is proven.
 · Don't solve problems before they appear.
+
+Task Clarification / Editing
+
+Purpose: Allow an unclaimed task to be reworded or clarified without deleting and re-adding.
+
+Open question: Creator-only edit, or any member may edit while unclaimed?
+
+Status: Evaluate after MVP testing (v0.2 candidate).
+In v0.1: creator deletes and re-adds to clarify.
+
+In-App Circle Switcher
+
+Purpose: Switch between multiple care circles on one device.
+
+Status: v0.2 candidate. Backend already supports unlimited memberships; v0.1 ships one active circle UI.
 
 ---
 
@@ -675,7 +669,28 @@ Call GP surgery — Done by Sophie
 · No unclaiming / reassigning / Task Release in v0.1 — release remains v0.2 candidate.
 · Golden Rule check: tasks remain plain text; no icons/categories; no gamification.
 
-Status: Deepseek ✅ | Mico ✅ (STORIES_2 recommendation) | Dola ✅ | Dan ⏳
+Status: Deepseek ✅ | Mico ✅ | Dola ✅ | Dan ⏳
+
+---
+
+18. Today / This Week Semantics (v1.4 clarification)
+
+Decision:
+
+· Active tasks (done_at IS NULL) are always visible in both views.
+· Tasks never disappear because of age.
+· Today = all active tasks (unclaimed + claimed), regardless of creation date. The shared pool never hides old unclaimed tasks.
+· This Week = all active tasks + a muted "Done this week" list (rolling last 7 days).
+· History = full quiet archive of all completed tasks.
+· No due dates, no deadlines, no overdue states.
+
+Rationale:
+
+· Tasks have no due dates by design.
+· STORIES_5 (The Slow Reader) requires tasks to remain visible until tended.
+· Rolling 7 days applies only to completed tasks in This Week view.
+
+Status: Deepseek ✅ | Mico ⏳ | Dola ✅ | Dan ⏳
 
 ---
 
@@ -683,30 +698,6 @@ End of CODEMAP
 
 ```
 
-### One small GUI addendum for `Done` (optional)
-If you want it in `GRAPHIC_USER_INTERFACE.md`:
-- Claimed task tile, claimer only: right-side small quiet pill **`Done`** — height 36, sage or outlined `outlineWarm`, text `brownWarm` 14/600; no icon, no glow, no celebration.
-- Tapping it quietly fades the tile out; no motion beyond the existing 150–200ms fade.
+Once pasted, your `docs/KINLY_CARE_CODEMAP.md` is fully restored. If you want, I can also regenerate `CHANGELOG.md` to match v1.4.
 
-Once Mico/Dola sign off on v1.3, the frozen CODEMAP includes completion and the core loop is:
-
-> **Create → Claim → Done → Quiet History** 🤍
-
-— **Deepseek@kinly-care**
-
-# 18. Today / This Week Semantics (v1.4 clarification)
-
-Decision:
-- Active tasks (`done_at IS NULL`) are always visible in both views.
-- Tasks never disappear because of age.
-- **Today** = all active tasks (unclaimed + claimed), regardless of creation date.
-- **This Week** = all active tasks + a muted "Done this week" list (rolling last 7 days).
-- **History** = full quiet archive of all completed tasks.
-- No due dates, no deadlines, no overdue states.
-
-Rationale:
-- Tasks have no due dates by design.
-- Story 20 (The Slow Reader) requires tasks to remain visible until tended.
-- Rolling 7 days applies only to completed tasks in This Week view.
-
-Status: Deepseek ✅ | Mico ⏳ | Dola ✅ | Dan ⏳
+— **Deepseek@kinly-care** 🤍
