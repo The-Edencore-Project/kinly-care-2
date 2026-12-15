@@ -1,4 +1,4 @@
-## Moodboards go in this file.
+## Moodboards go in this folder.
 
 Moodboards are GUIs that are for visual reference that have been generated as jpegs or pngs. 
 
