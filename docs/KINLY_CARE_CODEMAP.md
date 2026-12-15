@@ -515,3 +515,22 @@ Status: Deepseek ✅ | Mico ✅ | Dola ✅ (philosophy preserved) | Dan ⏳
 ---
 
 **End of CODEMAP**
+
+# 16. iOS Support (Future Candidate — v0.2)
+
+- Flutter codebase is cross-platform: one design, one codebase.
+- v0.1 ships Android APK only to prove the core loop with two phones.
+- No platform-specific features permitted in v0.1 unless required for core functionality.
+- v0.1 code kept iOS-ready from day one:
+  - Respect SafeArea.
+  - Avoid Android-only APIs.
+  - Avoid hardcoded Material assumptions.
+  - Use platform-neutral Flutter widgets where possible.
+- v0.2 candidate: iOS build via GitHub Actions macOS runner / Codemagic / Xcode Cloud + TestFlight for 2-person testing.
+- Requires Apple Developer Program (~$99/yr).
+- CI plan: `build-apk.yml` now; separate `build-ios.yml` later.
+  Evaluate Codemagic only when iOS enters active testing.
+
+Sequence: Android Proof → Android Polish → iOS TestFlight.
+
+Status: Deepseek ✅ | Mico ✅ | Dan ⏳
