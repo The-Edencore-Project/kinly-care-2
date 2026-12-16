@@ -2,7 +2,7 @@
  
 This is a really fascinating, widely debated area of modern UX and business design. The key distinction is this: ethical gamification motivates you to do something you already wanted to do, while dark patterns deliberately trick, pressure, guilt or manipulate you into decisions you would not have otherwise made .
  
-✅ Normal, ethical gamification
+## ✅ Normal, ethical gamification
  
 Healthy gamification uses badges, points, levels, streaks and rewards to make a genuinely useful experience more engaging:
  
@@ -14,15 +14,15 @@ Healthy gamification uses badges, points, levels, streaks and rewards to make a 
  
 The whole point is to serve the user’s goals.
  
-⚠️ When gamification turns manipulative
+## ⚠️ When gamification turns manipulative
  
 This is where it crosses over. Developers have learned to weaponise well‑known psychological biases such as loss aversion, sunk cost, FOMO and social obligation to boost retention, session time and ultimately revenue .
  
-1. Streaks and “loss avoidance”
+# 1. Streaks and “loss avoidance”
  
 This is one of the most common examples. An app builds up a long numerical streak, then sends you urgent notifications, sad mascot graphics, or emotional reminders late at night, telling you that you are about to lose everything you have built. The business then monetises this by selling you a “streak freeze” to protect your progress. The original goal of learning, fitness or productivity becomes secondary; the user is now opening the app out of panic, not genuine choice .
  
-2. Confirm‑shaming (guilt‑tripping)
+# 2. Confirm‑shaming (guilt‑tripping)
  
 This is the textbook guilt‑based dark pattern. When you try to cancel a subscription or turn off notifications, the app will present you with emotionally loaded wording:
  
@@ -32,19 +32,19 @@ This is the textbook guilt‑based dark pattern. When you try to cancel a subscr
  
 It deliberately makes the act of leaving feel like a failure, a mistake, or something you should feel bad about, to persuade you to change your mind  .
  
-3. Artificial scarcity & fake urgency
+# 3. Artificial scarcity & fake urgency
  
 Countdown timers, “limited‑time only” offers and “one‑day‑only” discounts are often repeated endlessly. They create a powerful feeling that you must act immediately, even though there is no real scarcity at all. This pushes people into impulse purchases they would never have made at a relaxed moment  .
  
-4. Social pressure & pyramid invites
+# 4. Social pressure & pyramid invites
  
 Many free‑to‑play games will lock your progress unless you invite friends to join. The only way to get extra lives, energy or bonuses is to send app invites to your contacts, exploiting social obligation to grow the user base for free  .
 
-5. The “roach motel” trap
+# 5. The “roach motel” trap
  
 It is extremely easy to sign up, subscribe, or turn on auto‑renew, but cancelling requires navigating many hidden screens, long email processes, or customer‑service phone calls. This is one of the most heavily documented dark patterns, and regulators such as the FTC have run large sweeps targeting subscription apps that use this tactic .
  
-6. Artificial grinding & pay‑to‑skip walls
+# 6. Artificial grinding & pay‑to‑skip walls
  
 Developers can deliberately slow down free users’ progress to make the experience feel frustratingly tedious, so that paying to skip the grind feels like a tempting release. The difficulty curve is not natural game design; it is a monetisation barrier  .
  
