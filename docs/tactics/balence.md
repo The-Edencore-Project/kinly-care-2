@@ -1,11 +1,4 @@
-📝 Internal Memo
- 
-To: Development, UX & Product Teams
-From: Project Director
-Subject: Balancing Engaging Gamification, Commercial Viability & Ethical, Non‑Exploitative Design
-Date: December 2026
- 
-🎯 Core Guiding Principle
+# 🎯 Core Guiding Principle
  
 Our goal is to build an app that people genuinely want to use, not one that people feel they are being forced, tricked or guilt‑tripped into opening.
  
