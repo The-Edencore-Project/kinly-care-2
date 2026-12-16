@@ -1,17 +1,17 @@
-Internal Design & Monetisation Brief
+# Internal Design & Monetisation Brief
  
 CONFIDENTIAL — FOR DEVELOPMENT TEAM ONLY
 From: Project Director
 To: UI/UX, Backend & Frontend Dev Team
 Subject: User Retention & Monetisation Feature Roadmap
  
-🎯 Core Objective
+## 🎯 Core Objective
  
 Our primary KPI targets for the next release are to increase average daily session time, reduce churn, and maximise in‑app purchases and subscription renewals. We will build on our existing reward system to drive habitual daily use. Below are the specific behavioural mechanics we need to implement.
  
  
  
-1. Streak & Loss‑Aversion System
+## 1. Streak & Loss‑Aversion System
  
 We need to build a persistent daily streak counter that is prominently displayed to the user at every login.
  
@@ -21,7 +21,7 @@ We need to build a persistent daily streak counter that is prominently displayed
 ​
 - The core psychological driver here is loss aversion: users will work far harder to avoid losing something they have already built, than they will to earn new rewards.
  
-2. Cancellation & Opt‑Out Flow
+## 2. Cancellation & Opt‑Out Flow
  
 When a user attempts to cancel their subscription, turn off notifications, or reduce their account level, the journey must be carefully structured:
  
@@ -33,7 +33,7 @@ When a user attempts to cancel their subscription, turn off notifications, or re
 ​
 - Important: We are not blocking cancellation entirely — we are simply presenting the decision in a way that encourages the user to reconsider before they finalise it.
  
-3. Artificial Scarcity & Timed Offers
+## 3. Artificial Scarcity & Timed Offers
  
 We will deploy regularly repeating “limited‑time” pop‑up promotions throughout the app:
  
@@ -43,7 +43,7 @@ We will deploy regularly repeating “limited‑time” pop‑up promotions thro
 ​
 - The goal is to create a sense of urgency that encourages impulse purchases rather than delayed, considered decisions.
  
-4. Social Invite Locked Content
+## 4. Social Invite Locked Content
  
 Several desirable in‑app rewards, bonus levels and extra features will be locked until the user successfully invites a set number of their contacts to join the app.
  
@@ -51,7 +51,7 @@ Several desirable in‑app rewards, bonus levels and extra features will be lock
 ​
 - This leverages social obligation to drive organic user acquisition at zero marketing cost to us.
  
-5. Progression Grind & Pay‑to‑Skip
+## 5. Progression Grind & Pay‑to‑Skip
  
 The free‑user progression curve should be deliberately slowed down at key stages, creating noticeable friction and repetition.
  
@@ -59,19 +59,19 @@ The free‑user progression curve should be deliberately slowed down at key stag
 ​
 - This creates a clear “release valve” for frustrated users who are now willing to pay to remove the annoyance we have designed into the free experience.
  
-6. Notification Opt‑In Nudging
+## 6. Notification Opt‑In Nudging
  
 On first launch, the notification permission request should be framed as being essential for the user to receive their daily rewards and to protect their streak, even though many core functions work perfectly well without notifications enabled.
  
  
  
-📋 Final Development Note
+## 📋 Final Development Note
  
 I want to be absolutely clear: all these features must still comply with our legal obligations. Users must always retain the genuine ability to cancel, opt out, and leave the app if that is their final, considered decision. Our goal is to use persuasive behavioural design to maximise engagement, not to illegally trap or deceive people.
  
  
  
-⚖️ Important external context
+## ⚖️ Important external context
  
 It is critical to recognise that many of these design techniques are currently the subject of intense regulatory scrutiny around the world. The EU Digital Services Act, the UK’s Consumer Protection from Unfair Trading Regulations, and ongoing FTC enforcement in the US all place strict limits on deceptive, coercive or manipulative interface design. Many “dark patterns” are now formally banned, and companies have already faced substantial fines for crossing the line from legitimate persuasion into illegal deception.
  
