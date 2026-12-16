@@ -1,9 +1,6 @@
 # Internal Design & Monetisation Brief
  
-CONFIDENTIAL — FOR DEVELOPMENT TEAM ONLY
-From: Project Director
-To: UI/UX, Backend & Frontend Dev Team
-Subject: User Retention & Monetisation Feature Roadmap
+### Subject: User Retention & Monetisation Feature Roadmap
  
 ## 🎯 Core Objective
  
