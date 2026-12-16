@@ -1,4 +1,4 @@
-🎮 Gamification, Dark Patterns & Guilt‑Tripping in Apps
+## 🎮 Gamification, Dark Patterns & Guilt‑Tripping in Apps
  
 This is a really fascinating, widely debated area of modern UX and business design. The key distinction is this: ethical gamification motivates you to do something you already wanted to do, while dark patterns deliberately trick, pressure, guilt or manipulate you into decisions you would not have otherwise made .
  
