@@ -1,6 +1,8 @@
+# Tactics To Avoid
+
 ## 1. Streak & Loss‑Aversion System
  
-We need to build a persistent daily streak counter that is prominently displayed to the user at every login.
+A persistent daily streak counter that is prominently displayed to the user at every login.
  
 - Send high‑priority push notifications and in‑app pop‑ups when a user is at risk of breaking their streak, with emotionally weighted messaging highlighting how much progress they are about to lose.
 ​
