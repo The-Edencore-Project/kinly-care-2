@@ -26,7 +26,7 @@
 8. Virtual currency – earn in‑app coins that can be spent on cosmetic items or small perks
 
  
-⚠️ MANIPULATIVE / DARK‑PATTERN TACTICS (built on top of the gamification)
+⚠️ PATTERN TACTICS (built on top of the gamification)
  
 1. Streak loss panic notifications – urgent alerts warning the user they are about to lose their long streak
 
