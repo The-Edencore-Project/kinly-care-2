@@ -1,13 +1,3 @@
-# Internal Design & Monetisation Brief
- 
-### Subject: User Retention & Monetisation Feature Roadmap
- 
-## 🎯 Core Objective
- 
-Our primary KPI targets for the next release are to increase average daily session time, reduce churn, and maximise in‑app purchases and subscription renewals. We will build on our existing reward system to drive habitual daily use. Below are the specific behavioural mechanics we need to implement.
- 
- 
- 
 ## 1. Streak & Loss‑Aversion System
  
 We need to build a persistent daily streak counter that is prominently displayed to the user at every login.
