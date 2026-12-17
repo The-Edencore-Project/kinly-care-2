@@ -28,11 +28,14 @@ class _RootDecider extends StatelessWidget {
     return FutureBuilder<String?>(
       future: LocalDbService.instance.getActiveCircleCode(),
       builder: (context, snapshot) {
-        if (!snapshot.hasData) {
+        if (snapshot.connectionState != ConnectionState.done) {
           return const Scaffold(
             backgroundColor: KinlyColours.creamBase,
             body: SizedBox.shrink(),
           );
+        }
+        if (snapshot.hasError) {
+          return const WelcomeScreen();
         }
         final code = snapshot.data;
         if (code == null || code.isEmpty) {
