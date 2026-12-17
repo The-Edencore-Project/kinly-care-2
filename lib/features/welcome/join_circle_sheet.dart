@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../../core/constants/app_strings.dart';
 import '../../core/constants/dimensions.dart';
@@ -42,8 +41,9 @@ class _JoinCircleSheetState extends State<JoinCircleSheet> {
         avatarId: _avatarId,
       );
       if (!mounted) return;
-      Navigator.of(context).pop();
-      Navigator.of(context).pushReplacement(
+      final navigator = Navigator.of(context, rootNavigator: true);
+      navigator.pop();
+      navigator.pushReplacement(
         MaterialPageRoute<void>(
           builder: (_) => FamilyHubScreen(
             circleCode: member.circleCode,
