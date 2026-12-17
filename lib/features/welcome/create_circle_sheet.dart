@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/app_strings.dart';
-import '../../core/constants/colours.dart';
 import '../../core/constants/dimensions.dart';
 import '../../core/services/invite_code_service.dart';
 import '../../shared/widgets/avatar_picker.dart';
@@ -42,8 +41,9 @@ class _CreateCircleSheetState extends State<CreateCircleSheet> {
         avatarId: _avatarId,
       );
       if (!mounted) return;
-      Navigator.of(context).pop();
-      Navigator.of(context).pushReplacement(
+      final navigator = Navigator.of(context, rootNavigator: true);
+      navigator.pop();
+      navigator.pushReplacement(
         MaterialPageRoute<void>(
           builder: (_) => InviteCodeScreen(circle: circle),
         ),
