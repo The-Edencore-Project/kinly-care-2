@@ -1,0 +1,21 @@
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+.vscode/
+
+# Android scaffold is generated in CI
+/android/
+/ios/
+/linux/
+/macos/
+/windows/
+/web/
+
+# Signing material — never commit
+*.jks
+*.keystore
+key.properties
