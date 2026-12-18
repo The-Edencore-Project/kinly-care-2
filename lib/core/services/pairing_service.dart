@@ -37,7 +37,11 @@ class PairingService {
       if (decoded is! Map<String, dynamic>) return false;
 
       final type = decoded['type'] as String?;
-      if (type == null || !type.startsWith('kinly_pair')) return false;
+      if (type == null) return false;
+      final okType = type == 'kinly_pair' ||
+          type == 'kinly_offer' ||
+          type == 'kinly_answer';
+      if (!okType) return false;
 
       final code = decoded['circle_code'] as String?;
       if (code == null || code.isEmpty) return false;
