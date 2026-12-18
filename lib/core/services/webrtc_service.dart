@@ -19,6 +19,7 @@ class KinlyWebRtcService {
   Future<String> createOffer({
     required String circleCode,
     required String memberId,
+    String? displayName,
     required void Function(String) onMessage,
     required void Function() onOpen,
   }) async {
@@ -45,6 +46,7 @@ class KinlyWebRtcService {
       'v': 1,
       'circle_code': circleCode,
       'member_id': memberId,
+      'display_name': displayName,
       'sdp': sdp,
     });
   }
@@ -53,6 +55,7 @@ class KinlyWebRtcService {
     required String offerJson,
     required String circleCode,
     required String memberId,
+    String? displayName,
     required void Function(String) onMessage,
     required void Function() onOpen,
   }) async {
@@ -79,6 +82,7 @@ class KinlyWebRtcService {
       'v': 1,
       'circle_code': circleCode,
       'member_id': memberId,
+      'display_name': displayName,
       'sdp': answerSdp,
     });
   }
