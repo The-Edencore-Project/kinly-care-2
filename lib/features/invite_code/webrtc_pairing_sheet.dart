@@ -42,6 +42,22 @@ class _WebRtcPairingSheetState extends State<WebRtcPairingSheet> {
     super.dispose();
   }
 
+  String? get _offerQrData {
+    final payload = _offerPayload;
+    if (payload == null) return null;
+    return PairingService.instance.encodeForQr(payload);
+  }
+
+  String? get _answerQrData {
+    final payload = _answerPayload;
+    if (payload == null) return null;
+    return PairingService.instance.encodeForQr(payload);
+  }
+
+  String _decodeQrText(String text) {
+    return PairingService.instance.decodeFromQr(text);
+  }
+
   Future<void> _createOffer() async {
     if (_busy) return;
     setState(() => _busy = true);
@@ -74,20 +90,22 @@ class _WebRtcPairingSheetState extends State<WebRtcPairingSheet> {
       ),
     );
     if (raw == null || raw.isEmpty) return;
+    final decoded = _decodeQrText(raw);
     if (_offerPayload == null) {
-      await _acceptOffer(raw);
+      await _acceptOffer(decoded);
     } else {
-      await _applyAnswer(raw);
+      await _applyAnswer(decoded);
     }
   }
 
   Future<void> _usePasted() async {
     final text = _pasteController.text.trim();
     if (text.isEmpty || _busy) return;
+    final decoded = _decodeQrText(text);
     if (_offerPayload == null) {
-      await _acceptOffer(text);
+      await _acceptOffer(decoded);
     } else {
-      await _applyAnswer(text);
+      await _applyAnswer(decoded);
     }
   }
 
@@ -161,8 +179,29 @@ class _WebRtcPairingSheetState extends State<WebRtcPairingSheet> {
     );
   }
 
+  Widget _qrOrFallback(String data) {
+    if (data.length > 23648) {
+      return Padding(
+        padding: const EdgeInsets.all(12),
+        child: Text(
+          'QR too large for this payload. Use Copy QR Text and paste on the other phone.',
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+      );
+    }
+    return QrImageView(
+      data: data,
+      size: 220,
+      backgroundColor: KinlyColours.white,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final offerQr = _offerQrData;
+    final answerQr = _answerQrData;
+
     return Padding(
       padding: EdgeInsets.only(
         left: KinlyDimensions.horizontalPadding,
@@ -200,25 +239,19 @@ class _WebRtcPairingSheetState extends State<WebRtcPairingSheet> {
                 onPressed: _busy ? null : _scan,
               ),
             ],
-            if (_offerPayload != null) ...[
+            if (_offerPayload != null && offerQr != null) ...[
               Text(
                 'Your pairing QR',
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               const SizedBox(height: KinlyDimensions.space2),
-              Center(
-                child: QrImageView(
-                  data: _offerPayload!,
-                  size: 220,
-                  backgroundColor: KinlyColours.white,
-                ),
-              ),
+              Center(child: _qrOrFallback(offerQr)),
               const SizedBox(height: KinlyDimensions.space3),
               KinlyButton(
                 label: 'Copy QR Text',
                 variant: KinlyButtonVariant.outlined,
-                onPressed: () => _copy(_offerPayload!),
+                onPressed: () => _copy(offerQr),
               ),
               const SizedBox(height: KinlyDimensions.space3),
               KinlyButton(
@@ -227,25 +260,19 @@ class _WebRtcPairingSheetState extends State<WebRtcPairingSheet> {
                 onPressed: _busy ? null : _scan,
               ),
             ],
-            if (_answerPayload != null) ...[
+            if (_answerPayload != null && answerQr != null) ...[
               Text(
                 'Your answer QR',
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               const SizedBox(height: KinlyDimensions.space2),
-              Center(
-                child: QrImageView(
-                  data: _answerPayload!,
-                  size: 220,
-                  backgroundColor: KinlyColours.white,
-                ),
-              ),
+              Center(child: _qrOrFallback(answerQr)),
               const SizedBox(height: KinlyDimensions.space3),
               KinlyButton(
                 label: 'Copy Answer Text',
                 variant: KinlyButtonVariant.outlined,
-                onPressed: () => _copy(_answerPayload!),
+                onPressed: () => _copy(answerQr),
               ),
             ],
             const SizedBox(height: KinlyDimensions.space4),
