@@ -51,6 +51,11 @@ class _JoinCircleSheetState extends State<JoinCircleSheet> {
           ),
         ),
       );
+    } on CircleFullException {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text(KinlyStrings.circleFull)),
+      );
     } finally {
       if (mounted) setState(() => _busy = false);
     }
