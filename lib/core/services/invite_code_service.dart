@@ -6,9 +6,13 @@ import '../models/circle.dart';
 import '../models/member.dart';
 import 'local_db_service.dart';
 
+class CircleFullException implements Exception {}
+
 class InviteCodeService {
   InviteCodeService._();
   static final InviteCodeService instance = InviteCodeService._();
+
+  static const int maxMembers = 12;
 
   final _rng = Random.secure();
   final _uuid = const Uuid();
@@ -64,6 +68,11 @@ class InviteCodeService {
         createdAt: now,
       );
       await db.upsertCircle(circle);
+    }
+
+    final existing = await db.getMembers(cleanCode);
+    if (existing.length >= maxMembers) {
+      throw CircleFullException();
     }
 
     final member = Member(
