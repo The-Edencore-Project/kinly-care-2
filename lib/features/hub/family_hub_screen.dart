@@ -13,7 +13,9 @@ import '../../shared/widgets/avatar_chip.dart';
 import '../../shared/widgets/empty_state.dart';
 import '../../shared/widgets/kinly_button.dart';
 import '../../shared/widgets/kinly_card.dart';
+import '../people/people_screen.dart';
 import 'add_task_sheet.dart';
+import 'history_sheet.dart';
 import 'task_tile.dart';
 
 enum HubView { today, thisWeek }
@@ -50,8 +52,7 @@ class _FamilyHubScreenState extends State<FamilyHubScreen> {
     final circle = await _db.getCircle(widget.circleCode);
     final members = await _db.getMembers(widget.circleCode);
     final active = await _db.getActiveTasks(widget.circleCode);
-    final now = DateTime.now();
-    final weekAgo = now
+    final weekAgo = DateTime.now()
         .subtract(const Duration(days: 7))
         .millisecondsSinceEpoch;
     final done = await _db.getDoneTasksSince(widget.circleCode, weekAgo);
@@ -85,6 +86,14 @@ class _FamilyHubScreenState extends State<FamilyHubScreen> {
       builder: (_) => AddTaskSheet(creator: member),
     );
     await _load();
+  }
+
+  Future<void> _openHistory() async {
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => HistorySheet(circleCode: widget.circleCode),
+    );
   }
 
   Future<void> _claim(KinlyTask task) async {
@@ -151,10 +160,7 @@ class _FamilyHubScreenState extends State<FamilyHubScreen> {
             ],
           ),
           const SizedBox(height: KinlyDimensions.space2),
-          Text(
-            _dateLine(),
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
+          Text(_dateLine(), style: Theme.of(context).textTheme.bodySmall),
           const SizedBox(height: KinlyDimensions.space4),
           Row(
             children: [
@@ -169,6 +175,14 @@ class _FamilyHubScreenState extends State<FamilyHubScreen> {
                 selected: isWeek,
                 onTap: () => setState(() => _view = HubView.thisWeek),
               ),
+              const Spacer(),
+              TextButton(
+                onPressed: _openHistory,
+                style: TextButton.styleFrom(
+                  foregroundColor: KinlyColours.brownMuted,
+                ),
+                child: const Text('History'),
+              ),
             ],
           ),
           const SizedBox(height: KinlyDimensions.space4),
@@ -182,10 +196,7 @@ class _FamilyHubScreenState extends State<FamilyHubScreen> {
                     style: Theme.of(context).textTheme.bodyLarge,
                   ),
                 ),
-                const Icon(
-                  Icons.add,
-                  color: KinlyColours.brownMuted,
-                ),
+                const Icon(Icons.add, color: KinlyColours.brownMuted),
               ],
             ),
           ),
@@ -239,8 +250,16 @@ class _FamilyHubScreenState extends State<FamilyHubScreen> {
           child: KinlyButton(
             label: KinlyStrings.people,
             variant: KinlyButtonVariant.secondary,
-            onPressed: () {
-              // People screen — Drop 5
+            onPressed: () async {
+              await Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => PeopleScreen(
+                    circleCode: widget.circleCode,
+                    currentMemberId: _current?.id,
+                  ),
+                ),
+              );
+              await _load();
             },
           ),
         ),
