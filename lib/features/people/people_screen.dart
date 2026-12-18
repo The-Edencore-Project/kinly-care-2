@@ -11,6 +11,7 @@ import '../../shared/layouts/app_scaffold.dart';
 import '../../shared/widgets/avatar_chip.dart';
 import '../../shared/widgets/kinly_button.dart';
 import '../../shared/widgets/kinly_card.dart';
+import '../invite_code/pairing_sheet.dart';
 import '../welcome/welcome_screen.dart';
 import 'edit_profile_sheet.dart';
 
@@ -70,6 +71,19 @@ class _PeopleScreenState extends State<PeopleScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Code copied')),
     );
+  }
+
+  Future<void> _openPairing() async {
+    final circle = _circle;
+    final member = _current;
+    if (circle == null || member == null) return;
+
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => PairingSheet(circle: circle, member: member),
+    );
+    await _load();
   }
 
   Future<void> _editProfile() async {
@@ -206,6 +220,14 @@ class _PeopleScreenState extends State<PeopleScreen> {
             ),
           ),
           const SizedBox(height: KinlyDimensions.space3),
+          KinlyButton(
+            label: 'Pair a Phone',
+            variant: KinlyButtonVariant.outlined,
+            onPressed: (_circle == null || _current == null)
+                ? null
+                : _openPairing,
+          ),
+          const SizedBox(height: KinlyDimensions.space2),
           KinlyButton(
             label: 'Edit my name & avatar',
             variant: KinlyButtonVariant.outlined,
