@@ -40,7 +40,8 @@ class KinlyWebRtcService {
     await pc.setLocalDescription(offer);
     await _waitIce(pc);
 
-    final sdp = pc.localDescription?.sdp ?? offer.sdp ?? '';
+    final local = await pc.getLocalDescription();
+    final sdp = local?.sdp ?? offer.sdp ?? '';
     return jsonEncode({
       'type': 'kinly_offer',
       'v': 1,
@@ -76,7 +77,8 @@ class KinlyWebRtcService {
     await pc.setLocalDescription(answer);
     await _waitIce(pc);
 
-    final answerSdp = pc.localDescription?.sdp ?? answer.sdp ?? '';
+    final local = await pc.getLocalDescription();
+    final answerSdp = local?.sdp ?? answer.sdp ?? '';
     return jsonEncode({
       'type': 'kinly_answer',
       'v': 1,
