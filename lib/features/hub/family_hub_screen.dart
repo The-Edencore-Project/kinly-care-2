@@ -16,6 +16,7 @@ import '../../shared/widgets/kinly_card.dart';
 import '../people/people_screen.dart';
 import 'add_task_sheet.dart';
 import 'history_sheet.dart';
+import 'sync_sheet.dart';
 import 'task_tile.dart';
 
 enum HubView { today, thisWeek }
@@ -94,6 +95,15 @@ class _FamilyHubScreenState extends State<FamilyHubScreen> {
       isScrollControlled: true,
       builder: (_) => HistorySheet(circleCode: widget.circleCode),
     );
+  }
+
+  Future<void> _openSync() async {
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => SyncSheet(circleCode: widget.circleCode),
+    );
+    await _load();
   }
 
   Future<void> _claim(KinlyTask task) async {
@@ -177,9 +187,22 @@ class _FamilyHubScreenState extends State<FamilyHubScreen> {
               ),
               const Spacer(),
               TextButton(
+                onPressed: _openSync,
+                style: TextButton.styleFrom(
+                  foregroundColor: KinlyColours.brownMuted,
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  minimumSize: const Size(0, 36),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                child: const Text('Sync'),
+              ),
+              TextButton(
                 onPressed: _openHistory,
                 style: TextButton.styleFrom(
                   foregroundColor: KinlyColours.brownMuted,
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  minimumSize: const Size(0, 36),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
                 child: const Text('History'),
               ),
