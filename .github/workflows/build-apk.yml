@@ -51,11 +51,19 @@ jobs:
               s = s.replace('<application', perms + '    <application', 1)
           manifest.write_text(s)
 
-          gradle = Path("android/app/build.gradle.kts")
-          g = gradle.read_text()
-          g = g.replace("minSdk = flutter.minSdkVersion", "minSdk = 23")
-          g = g.replace("minSdkVersion flutter.minSdkVersion", "minSdkVersion 23")
-          gradle.write_text(g)
+          kts = Path("android/app/build.gradle.kts")
+          groovy = Path("android/app/build.gradle")
+          if kts.exists():
+              g = kts.read_text()
+              g = g.replace("minSdk = flutter.minSdkVersion", "minSdk = 23")
+              kts.write_text(g)
+          elif groovy.exists():
+              g = groovy.read_text()
+              g = g.replace("minSdkVersion flutter.minSdkVersion", "minSdkVersion 23")
+              g = g.replace("minSdkVersion = flutter.minSdkVersion", "minSdkVersion = 23")
+              groovy.write_text(g)
+          else:
+              raise SystemExit("No app-level Gradle file found")
           PY
 
       - run: flutter pub get
