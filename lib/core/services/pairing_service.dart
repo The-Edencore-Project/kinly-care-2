@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import '../models/circle.dart';
 import '../models/member.dart';
@@ -9,6 +10,8 @@ import 'local_db_service.dart';
 class PairingService {
   PairingService._();
   static final PairingService instance = PairingService._();
+
+  static const _qrPrefix = 'KQR1:';
 
   String buildPayload({
     required Circle circle,
@@ -29,9 +32,22 @@ class PairingService {
     return jsonEncode(map);
   }
 
+  String encodeForQr(String jsonPayload) {
+    final compressed = gzip.encode(utf8.encode(jsonPayload));
+    return '$_qrPrefix${base64Encode(compressed)}';
+  }
+
+  String decodeFromQr(String text) {
+    final raw = text.trim();
+    if (!raw.startsWith(_qrPrefix)) return raw;
+    final b64 = raw.substring(_qrPrefix.length);
+    final bytes = base64Decode(b64);
+    return utf8.decode(gzip.decode(bytes));
+  }
+
   Future<bool> savePayload(String text) async {
     try {
-      final raw = text.trim();
+      final raw = decodeFromQr(text);
       if (raw.isEmpty) return false;
       final decoded = jsonDecode(raw);
       if (decoded is! Map<String, dynamic>) return false;
