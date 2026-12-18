@@ -2,16 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/constants/app_strings.dart';
-import '../../core/constants/colours.dart';
 import '../../core/constants/dimensions.dart';
 import '../../core/models/circle.dart';
+import '../../core/models/member.dart';
 import '../../core/services/local_db_service.dart';
 import '../../shared/layouts/app_scaffold.dart';
 import '../../shared/widgets/avatar_chip.dart';
 import '../../shared/widgets/kinly_button.dart';
 import '../hub/family_hub_screen.dart';
+import 'pairing_sheet.dart';
 
-class InviteCodeScreen extends StatelessWidget {
+class InviteCodeScreen extends StatefulWidget {
   final Circle circle;
 
   const InviteCodeScreen({
@@ -19,11 +20,57 @@ class InviteCodeScreen extends StatelessWidget {
     required this.circle,
   });
 
-  Future<void> _copyCode(BuildContext context) async {
-    await Clipboard.setData(ClipboardData(text: circle.code));
-    if (!context.mounted) return;
+  @override
+  State<InviteCodeScreen> createState() => _InviteCodeScreenState();
+}
+
+class _InviteCodeScreenState extends State<InviteCodeScreen> {
+  Member? _member;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadMember();
+  }
+
+  Future<void> _loadMember() async {
+    final members = await LocalDbService.instance.getMembers(widget.circle.code);
+    if (!mounted) return;
+    setState(() {
+      _member = members.isNotEmpty ? members.last : null;
+    });
+  }
+
+  Future<void> _copyCode() async {
+    await Clipboard.setData(ClipboardData(text: widget.circle.code));
+    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Code copied')),
+    );
+  }
+
+  Future<void> _openPairing() async {
+    final member = _member;
+    if (member == null) return;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => PairingSheet(
+        circle: widget.circle,
+        member: member,
+      ),
+    );
+  }
+
+  void _goToHub() {
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (_) => FamilyHubScreen(
+          circleCode: widget.circle.code,
+          currentMemberId: _member?.id,
+        ),
+      ),
     );
   }
 
@@ -37,26 +84,33 @@ class InviteCodeScreen extends StatelessWidget {
             child: Column(
               children: [
                 const SizedBox(height: KinlyDimensions.space6),
-                const AvatarChip(
-                  avatarId: 'avatar_01',
+                AvatarChip(
+                  avatarId: _member?.avatarId ?? 'avatar_01',
+                  fallbackName: _member?.displayName,
                   size: 72,
                 ),
                 const SizedBox(height: KinlyDimensions.space3),
                 Text(
-                  circle.name,
+                  widget.circle.name,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
                 const SizedBox(height: KinlyDimensions.space6),
                 Text(
-                  circle.code,
+                  widget.circle.code,
                   style: Theme.of(context).textTheme.displayLarge,
                 ),
                 const SizedBox(height: KinlyDimensions.space5),
                 KinlyButton(
                   label: KinlyStrings.copyCode,
                   variant: KinlyButtonVariant.outlined,
-                  onPressed: () => _copyCode(context),
+                  onPressed: _copyCode,
+                ),
+                const SizedBox(height: KinlyDimensions.space2),
+                KinlyButton(
+                  label: 'Pair a Phone',
+                  variant: KinlyButtonVariant.outlined,
+                  onPressed: _member == null ? null : _openPairing,
                 ),
                 const SizedBox(height: KinlyDimensions.space5),
                 Text(
@@ -67,15 +121,7 @@ class InviteCodeScreen extends StatelessWidget {
                 const SizedBox(height: KinlyDimensions.space6),
                 KinlyButton(
                   label: KinlyStrings.goToHub,
-                  onPressed: () {
-                    Navigator.of(context).pushReplacement(
-                      MaterialPageRoute<void>(
-                        builder: (_) => FamilyHubScreen(
-                          circleCode: circle.code,
-                        ),
-                      ),
-                    );
-                  },
+                  onPressed: _goToHub,
                 ),
               ],
             ),
