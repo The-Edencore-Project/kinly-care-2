@@ -11,6 +11,7 @@ import '../../shared/widgets/avatar_chip.dart';
 import '../../shared/widgets/kinly_button.dart';
 import '../hub/family_hub_screen.dart';
 import 'pairing_sheet.dart';
+import 'webrtc_pairing_sheet.dart';
 
 class InviteCodeScreen extends StatefulWidget {
   final Circle circle;
@@ -56,6 +57,19 @@ class _InviteCodeScreenState extends State<InviteCodeScreen> {
       context: context,
       isScrollControlled: true,
       builder: (_) => PairingSheet(
+        circle: widget.circle,
+        member: member,
+      ),
+    );
+  }
+
+  Future<void> _openQrPairing() async {
+    final member = _member;
+    if (member == null) return;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => WebRtcPairingSheet(
         circle: widget.circle,
         member: member,
       ),
@@ -111,6 +125,12 @@ class _InviteCodeScreenState extends State<InviteCodeScreen> {
                   label: 'Pair a Phone',
                   variant: KinlyButtonVariant.outlined,
                   onPressed: _member == null ? null : _openPairing,
+                ),
+                const SizedBox(height: KinlyDimensions.space2),
+                KinlyButton(
+                  label: 'Pair by QR',
+                  variant: KinlyButtonVariant.outlined,
+                  onPressed: _member == null ? null : _openQrPairing,
                 ),
                 const SizedBox(height: KinlyDimensions.space5),
                 Text(
