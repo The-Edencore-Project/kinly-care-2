@@ -13,4 +13,6 @@ class KinlyStrings {
   static const illDoThis = 'I\'ll do this';
   static const leaveThisCircle = 'Leave This Circle';
   static const people = 'People';
+  static const circleFull =
+      'This circle has reached its 12-member limit.';
 }
