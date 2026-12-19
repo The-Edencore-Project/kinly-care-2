@@ -14,7 +14,7 @@ class AvatarPicker extends StatelessWidget {
   });
 
   static List<String> get avatarIds => List.generate(
-        20,
+        48,
         (i) => 'avatar_${(i + 1).toString().padLeft(2, '0')}',
       );
 
