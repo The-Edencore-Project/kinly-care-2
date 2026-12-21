@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/colours.dart';
+import '../../app/palette_scope.dart';
 
 enum KinlyButtonVariant { primary, secondary, outlined, smallAction }
 
@@ -20,6 +20,7 @@ class KinlyButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = PaletteScope.paletteOf(context);
     final height = variant == KinlyButtonVariant.smallAction ? 36.0 : 56.0;
     final textStyle = TextStyle(
       fontSize: variant == KinlyButtonVariant.smallAction ? 14 : 16,
@@ -33,8 +34,8 @@ class KinlyButton extends StatelessWidget {
         button = FilledButton(
           onPressed: onPressed,
           style: FilledButton.styleFrom(
-            backgroundColor: KinlyColours.orangeSoft,
-            foregroundColor: KinlyColours.white,
+            backgroundColor: palette.primary,
+            foregroundColor: palette.onPrimary,
             minimumSize: Size(0, height),
             padding: const EdgeInsets.symmetric(horizontal: 20),
             shape: const StadiumBorder(),
@@ -48,8 +49,8 @@ class KinlyButton extends StatelessWidget {
         button = FilledButton(
           onPressed: onPressed,
           style: FilledButton.styleFrom(
-            backgroundColor: KinlyColours.sage,
-            foregroundColor: KinlyColours.white,
+            backgroundColor: palette.secondary,
+            foregroundColor: palette.onSecondary,
             minimumSize: Size(0, height),
             padding: const EdgeInsets.symmetric(horizontal: 20),
             shape: const StadiumBorder(),
@@ -64,8 +65,8 @@ class KinlyButton extends StatelessWidget {
           onPressed: onPressed,
           style: OutlinedButton.styleFrom(
             backgroundColor: Colors.transparent,
-            foregroundColor: KinlyColours.brownWarm,
-            side: const BorderSide(color: KinlyColours.outlineWarm),
+            foregroundColor: palette.text,
+            side: BorderSide(color: palette.outline),
             minimumSize: Size(0, height),
             padding: const EdgeInsets.symmetric(horizontal: 20),
             shape: const StadiumBorder(),
@@ -79,8 +80,8 @@ class KinlyButton extends StatelessWidget {
         button = FilledButton(
           onPressed: onPressed,
           style: FilledButton.styleFrom(
-            backgroundColor: KinlyColours.orangeSoft,
-            foregroundColor: KinlyColours.white,
+            backgroundColor: palette.primary,
+            foregroundColor: palette.onPrimary,
             minimumSize: Size(0, height),
             padding: const EdgeInsets.symmetric(horizontal: 16),
             shape: const StadiumBorder(),
