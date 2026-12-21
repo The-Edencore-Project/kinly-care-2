@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../app/palette_scope.dart';
 import '../../core/constants/app_strings.dart';
-import '../../core/constants/colours.dart';
 import '../../core/constants/dimensions.dart';
 import '../../shared/widgets/kinly_button.dart';
 import 'create_circle_sheet.dart';
@@ -12,8 +12,10 @@ class WelcomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = PaletteScope.paletteOf(context);
+
     return Scaffold(
-      backgroundColor: KinlyColours.creamBase,
+      backgroundColor: palette.background,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -30,14 +32,14 @@ class WelcomeScreen extends StatelessWidget {
                     width: 72,
                     height: 72,
                     decoration: BoxDecoration(
-                      color: KinlyColours.orangeSoft,
+                      color: palette.primary,
                       borderRadius: BorderRadius.circular(
                         KinlyDimensions.radiusLg,
                       ),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.favorite,
-                      color: KinlyColours.white,
+                      color: palette.onPrimary,
                       size: 36,
                     ),
                   ),
