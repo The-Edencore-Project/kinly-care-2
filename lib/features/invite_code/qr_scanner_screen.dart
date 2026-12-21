@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
-import '../../core/constants/colours.dart';
+import '../../app/palette_scope.dart';
 
 class QrScannerScreen extends StatefulWidget {
   final String title;
@@ -20,11 +20,13 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final palette = PaletteScope.paletteOf(context);
+
     return Scaffold(
-      backgroundColor: KinlyColours.creamBase,
+      backgroundColor: palette.background,
       appBar: AppBar(
-        backgroundColor: KinlyColours.creamBase,
-        foregroundColor: KinlyColours.brownWarm,
+        backgroundColor: palette.background,
+        foregroundColor: palette.text,
         elevation: 0,
         title: Text(widget.title),
       ),
