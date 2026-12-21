@@ -90,7 +90,7 @@ class _PairingSheetState extends State<PairingSheet> {
             ),
             const SizedBox(height: KinlyDimensions.space2),
             Text(
-              'Copy your pairing text and send it to the other phone. Or paste theirs below.',
+              'Copy your pairing text and share it privately with the other phone — or paste theirs below.',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodySmall,
             ),
