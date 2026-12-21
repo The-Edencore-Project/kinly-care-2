@@ -1,21 +1,50 @@
 import 'package:flutter/material.dart';
 
-import '../core/constants/colours.dart';
 import '../core/services/local_db_service.dart';
+import '../core/theme/kinly_palette.dart';
 import '../features/hub/family_hub_screen.dart';
 import '../features/welcome/welcome_screen.dart';
+import 'palette_scope.dart';
 import 'theme.dart';
 
-class KinlyApp extends StatelessWidget {
+class KinlyApp extends StatefulWidget {
   const KinlyApp({super.key});
 
   @override
+  State<KinlyApp> createState() => _KinlyAppState();
+}
+
+class _KinlyAppState extends State<KinlyApp> {
+  final _paletteController = PaletteController();
+
+  @override
+  void initState() {
+    super.initState();
+    _paletteController.load();
+  }
+
+  @override
+  void dispose() {
+    _paletteController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Kinly Care',
-      debugShowCheckedModeBanner: false,
-      theme: buildKinlyTheme(),
-      home: const _RootDecider(),
+    return ListenableBuilder(
+      listenable: _paletteController,
+      builder: (context, _) {
+        final palette = _paletteController.palette;
+        return PaletteScope(
+          controller: _paletteController,
+          child: MaterialApp(
+            title: 'Kinly Care',
+            debugShowCheckedModeBanner: false,
+            theme: buildKinlyTheme(palette),
+            home: const _RootDecider(),
+          ),
+        );
+      },
     );
   }
 }
@@ -29,9 +58,9 @@ class _RootDecider extends StatelessWidget {
       future: LocalDbService.instance.getActiveCircleCode(),
       builder: (context, snapshot) {
         if (snapshot.connectionState != ConnectionState.done) {
-          return const Scaffold(
-            backgroundColor: KinlyColours.creamBase,
-            body: SizedBox.shrink(),
+          return Scaffold(
+            backgroundColor: KinlyPalette.classic.background,
+            body: const SizedBox.shrink(),
           );
         }
         if (snapshot.hasError) {
