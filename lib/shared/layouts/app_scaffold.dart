@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/colours.dart';
+import '../../app/palette_scope.dart';
 import '../../core/constants/dimensions.dart';
 
 class AppScaffold extends StatelessWidget {
@@ -17,6 +17,8 @@ class AppScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = PaletteScope.paletteOf(context);
+
     final content = padded
         ? Padding(
             padding: const EdgeInsets.symmetric(
@@ -27,7 +29,7 @@ class AppScaffold extends StatelessWidget {
         : body;
 
     return Scaffold(
-      backgroundColor: KinlyColours.creamBase,
+      backgroundColor: palette.background,
       body: SafeArea(child: content),
       bottomNavigationBar: bottomNavigationBar,
     );
