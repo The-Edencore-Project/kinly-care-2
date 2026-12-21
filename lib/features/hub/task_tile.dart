@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/colours.dart';
+import '../../app/palette_scope.dart';
 import '../../core/constants/dimensions.dart';
 import '../../core/models/task.dart';
 import '../../shared/widgets/avatar_chip.dart';
@@ -33,6 +33,8 @@ class TaskTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = PaletteScope.paletteOf(context);
+
     return KinlyCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -50,7 +52,7 @@ class TaskTile extends StatelessWidget {
                 IconButton(
                   onPressed: onDelete,
                   icon: const Icon(Icons.delete_outline),
-                  color: KinlyColours.brownMuted,
+                  color: palette.textMuted,
                   tooltip: 'Delete',
                 ),
             ],
@@ -98,7 +100,7 @@ class TaskTile extends StatelessWidget {
                   TextButton(
                     onPressed: onDone,
                     style: TextButton.styleFrom(
-                      foregroundColor: KinlyColours.brownMuted,
+                      foregroundColor: palette.textMuted,
                     ),
                     child: const Text('Done'),
                   ),
