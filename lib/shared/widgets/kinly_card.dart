@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/colours.dart';
+import '../../app/palette_scope.dart';
 import '../../core/constants/dimensions.dart';
 
 class KinlyCard extends StatelessWidget {
@@ -17,16 +17,20 @@ class KinlyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = PaletteScope.paletteOf(context);
+
     final content = Container(
       padding: padding,
       decoration: BoxDecoration(
-        color: KinlyColours.surface,
+        color: palette.surface,
         borderRadius: BorderRadius.circular(KinlyDimensions.radiusLg),
-        boxShadow: const [
+        boxShadow: [
           BoxShadow(
-            color: Color(0x14421A0B),
+            color: palette.isDark
+                ? Colors.black.withOpacity(0.25)
+                : palette.text.withOpacity(0.06),
             blurRadius: 24,
-            offset: Offset(0, 8),
+            offset: const Offset(0, 8),
           ),
         ],
       ),
