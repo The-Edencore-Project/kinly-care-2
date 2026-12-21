@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../core/constants/app_strings.dart';
 import '../../core/constants/dimensions.dart';
+import '../../core/constants/interface_phrases.dart';
 import '../../core/models/circle.dart';
 import '../../core/models/member.dart';
 import '../../core/services/local_db_service.dart';
@@ -109,7 +110,13 @@ class _InviteCodeScreenState extends State<InviteCodeScreen> {
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
-                const SizedBox(height: KinlyDimensions.space6),
+                const SizedBox(height: KinlyDimensions.space2),
+                Text(
+                  InterfacePhrases.inviteLine,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.labelSmall,
+                ),
+                const SizedBox(height: KinlyDimensions.space5),
                 Text(
                   widget.circle.code,
                   style: Theme.of(context).textTheme.displayLarge,
