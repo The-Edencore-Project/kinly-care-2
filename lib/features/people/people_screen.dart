@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../app/palette_scope.dart';
 import '../../core/constants/app_strings.dart';
-import '../../core/constants/colours.dart';
 import '../../core/constants/dimensions.dart';
 import '../../core/models/circle.dart';
 import '../../core/models/member.dart';
@@ -15,6 +15,7 @@ import '../invite_code/pairing_sheet.dart';
 import '../invite_code/webrtc_pairing_sheet.dart';
 import '../welcome/welcome_screen.dart';
 import 'edit_profile_sheet.dart';
+import 'palette_picker_sheet.dart';
 
 class PeopleScreen extends StatefulWidget {
   final String circleCode;
@@ -112,11 +113,17 @@ class _PeopleScreenState extends State<PeopleScreen> {
     if (updated != null) await _load();
   }
 
+  Future<void> _openColours() async {
+    await showModalBottomSheet<void>(
+      context: context,
+      builder: (_) => const PalettePickerSheet(),
+    );
+  }
+
   Future<void> _leaveCircle() async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: KinlyColours.surface,
         title: const Text(KinlyStrings.leaveThisCircle),
         content: const Text('You can rejoin later with the circle code.'),
         actions: [
@@ -149,6 +156,7 @@ class _PeopleScreenState extends State<PeopleScreen> {
   @override
   Widget build(BuildContext context) {
     final code = _circle?.code ?? widget.circleCode;
+    final palette = PaletteScope.paletteOf(context);
 
     return AppScaffold(
       body: ListView(
@@ -162,7 +170,7 @@ class _PeopleScreenState extends State<PeopleScreen> {
               IconButton(
                 onPressed: () => Navigator.of(context).pop(),
                 icon: const Icon(Icons.arrow_back),
-                color: KinlyColours.brownWarm,
+                color: palette.text,
                 tooltip: 'Back',
               ),
               const SizedBox(width: KinlyDimensions.space1),
@@ -254,6 +262,12 @@ class _PeopleScreenState extends State<PeopleScreen> {
             label: 'Edit my name & avatar',
             variant: KinlyButtonVariant.outlined,
             onPressed: _current == null ? null : _editProfile,
+          ),
+          const SizedBox(height: KinlyDimensions.space2),
+          KinlyButton(
+            label: 'Change Colours',
+            variant: KinlyButtonVariant.outlined,
+            onPressed: _openColours,
           ),
           const SizedBox(height: KinlyDimensions.space2),
           KinlyButton(
