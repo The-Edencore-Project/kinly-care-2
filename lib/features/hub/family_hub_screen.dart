@@ -196,17 +196,17 @@ class _FamilyHubScreenState extends State<FamilyHubScreen> {
                 onPressed: _openSync,
                 style: TextButton.styleFrom(
                   foregroundColor: KinlyColours.brownMuted,
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
                   minimumSize: const Size(0, 36),
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
-                child: const Text('Sync'),
+                child: const Text('Share Update'),
               ),
               TextButton(
                 onPressed: _openHistory,
                 style: TextButton.styleFrom(
                   foregroundColor: KinlyColours.brownMuted,
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
                   minimumSize: const Size(0, 36),
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
