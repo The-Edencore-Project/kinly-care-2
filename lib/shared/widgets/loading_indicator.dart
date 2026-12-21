@@ -1,19 +1,21 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/colours.dart';
+import '../../app/palette_scope.dart';
 
 class LoadingIndicator extends StatelessWidget {
   const LoadingIndicator({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    final palette = PaletteScope.paletteOf(context);
+
+    return Center(
       child: SizedBox(
         width: 24,
         height: 24,
         child: CircularProgressIndicator(
           strokeWidth: 3,
-          color: KinlyColours.orangeSoft,
+          color: palette.primary,
         ),
       ),
     );
