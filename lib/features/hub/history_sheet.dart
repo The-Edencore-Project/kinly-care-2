@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/colours.dart';
+import '../../app/palette_scope.dart';
 import '../../core/constants/dimensions.dart';
 import '../../core/models/task.dart';
 import '../../core/services/local_db_service.dart';
@@ -16,6 +16,8 @@ class HistorySheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = PaletteScope.paletteOf(context);
+
     return SafeArea(
       child: SizedBox(
         height: MediaQuery.of(context).size.height * 0.6,
@@ -41,11 +43,11 @@ class HistorySheet extends StatelessWidget {
                       child: Center(child: Text('Could not load history')),
                     )
                   else if (tasks.isEmpty)
-                    const Expanded(
+                    Expanded(
                       child: Center(
                         child: Text(
                           'No history yet.',
-                          style: TextStyle(color: KinlyColours.brownMuted),
+                          style: TextStyle(color: palette.textMuted),
                         ),
                       ),
                     )
