@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/colours.dart';
+import '../../app/palette_scope.dart';
 
 class AvatarChip extends StatelessWidget {
   final String avatarId;
@@ -17,7 +17,7 @@ class AvatarChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final id = avatarId.trim();
-    if (id.isEmpty) return _fallback();
+    if (id.isEmpty) return _fallback(context);
 
     return ClipOval(
       child: Image.asset(
@@ -26,20 +26,21 @@ class AvatarChip extends StatelessWidget {
         height: size,
         fit: BoxFit.cover,
         excludeFromSemantics: true,
-        errorBuilder: (context, error, stackTrace) => _fallback(),
+        errorBuilder: (context, error, stackTrace) => _fallback(context),
       ),
     );
   }
 
-  Widget _fallback() {
+  Widget _fallback(BuildContext context) {
+    final palette = PaletteScope.paletteOf(context);
     final name = (fallbackName ?? '').trim();
     final initial = name.isEmpty ? '?' : name.substring(0, 1).toUpperCase();
 
     return Container(
       width: size,
       height: size,
-      decoration: const BoxDecoration(
-        color: KinlyColours.peachSoft,
+      decoration: BoxDecoration(
+        color: palette.softAccent,
         shape: BoxShape.circle,
       ),
       alignment: Alignment.center,
@@ -49,7 +50,7 @@ class AvatarChip extends StatelessWidget {
           style: TextStyle(
             fontSize: size * 0.4,
             fontWeight: FontWeight.w600,
-            color: KinlyColours.brownWarm,
+            color: palette.text,
           ),
         ),
       ),
