@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../app/palette_scope.dart';
 import '../../core/constants/app_strings.dart';
-import '../../core/constants/colours.dart';
 import '../../core/constants/dimensions.dart';
 import '../../core/constants/interface_phrases.dart';
 import '../../core/models/circle.dart';
@@ -145,6 +145,7 @@ class _FamilyHubScreenState extends State<FamilyHubScreen> {
   Widget build(BuildContext context) {
     final circleName = _circle?.name ?? widget.circleCode;
     final isWeek = _view == HubView.thisWeek;
+    final palette = PaletteScope.paletteOf(context);
 
     return AppScaffold(
       body: ListView(
@@ -195,7 +196,7 @@ class _FamilyHubScreenState extends State<FamilyHubScreen> {
               TextButton(
                 onPressed: _openSync,
                 style: TextButton.styleFrom(
-                  foregroundColor: KinlyColours.brownMuted,
+                  foregroundColor: palette.textMuted,
                   padding: const EdgeInsets.symmetric(horizontal: 6),
                   minimumSize: const Size(0, 36),
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -205,7 +206,7 @@ class _FamilyHubScreenState extends State<FamilyHubScreen> {
               TextButton(
                 onPressed: _openHistory,
                 style: TextButton.styleFrom(
-                  foregroundColor: KinlyColours.brownMuted,
+                  foregroundColor: palette.textMuted,
                   padding: const EdgeInsets.symmetric(horizontal: 6),
                   minimumSize: const Size(0, 36),
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -225,7 +226,7 @@ class _FamilyHubScreenState extends State<FamilyHubScreen> {
                     style: Theme.of(context).textTheme.bodyLarge,
                   ),
                 ),
-                const Icon(Icons.add, color: KinlyColours.brownMuted),
+                Icon(Icons.add, color: palette.textMuted),
               ],
             ),
           ),
@@ -310,17 +311,17 @@ class _ViewPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = PaletteScope.paletteOf(context);
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
-          color: selected ? KinlyColours.peachSoft : KinlyColours.surface,
+          color: selected ? palette.softAccent : palette.surface,
           borderRadius: BorderRadius.circular(KinlyDimensions.radiusPill),
           border: Border.all(
-            color: selected
-                ? KinlyColours.orangeSoft
-                : KinlyColours.outlineWarm,
+            color: selected ? palette.primary : palette.outline,
           ),
         ),
         child: Text(
