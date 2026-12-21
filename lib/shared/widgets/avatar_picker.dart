@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/colours.dart';
+import '../../app/palette_scope.dart';
 import 'avatar_chip.dart';
 
 class AvatarPicker extends StatelessWidget {
@@ -21,6 +21,7 @@ class AvatarPicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ids = avatarIds;
+    final palette = PaletteScope.paletteOf(context);
 
     return GridView.builder(
       shrinkWrap: true,
@@ -49,9 +50,7 @@ class AvatarPicker extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: selected
-                        ? KinlyColours.orangeSoft
-                        : Colors.transparent,
+                    color: selected ? palette.primary : Colors.transparent,
                     width: 2,
                   ),
                 ),
