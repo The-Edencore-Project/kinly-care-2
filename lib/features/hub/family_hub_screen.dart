@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_strings.dart';
 import '../../core/constants/colours.dart';
 import '../../core/constants/dimensions.dart';
+import '../../core/constants/interface_phrases.dart';
 import '../../core/models/circle.dart';
 import '../../core/models/member.dart';
 import '../../core/models/task.dart';
@@ -171,6 +172,11 @@ class _FamilyHubScreenState extends State<FamilyHubScreen> {
           ),
           const SizedBox(height: KinlyDimensions.space2),
           Text(_dateLine(), style: Theme.of(context).textTheme.bodySmall),
+          const SizedBox(height: KinlyDimensions.space1),
+          Text(
+            InterfacePhrases.hubGentleLine,
+            style: Theme.of(context).textTheme.labelSmall,
+          ),
           const SizedBox(height: KinlyDimensions.space4),
           Row(
             children: [
