@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/colours.dart';
+import '../../app/palette_scope.dart';
 
 class KinlyTextField extends StatelessWidget {
   final TextEditingController? controller;
@@ -24,6 +24,8 @@ class KinlyTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = PaletteScope.paletteOf(context);
+
     return TextField(
       controller: controller,
       onChanged: onChanged,
@@ -31,9 +33,9 @@ class KinlyTextField extends StatelessWidget {
       keyboardType: keyboardType,
       textInputAction: textInputAction,
       autofocus: autofocus,
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: 16,
-        color: KinlyColours.brownWarm,
+        color: palette.text,
       ),
       decoration: InputDecoration(hintText: hintText),
     );
