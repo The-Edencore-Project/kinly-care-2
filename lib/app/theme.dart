@@ -140,7 +140,7 @@ ThemeData buildKinlyTheme(KinlyPalette p) {
         ),
       ),
     ),
-    dialogTheme: DialogThemeData(
+    dialogTheme: DialogTheme(
       backgroundColor: p.surface,
       titleTextStyle: TextStyle(
         fontSize: 20,
