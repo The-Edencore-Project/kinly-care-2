@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../core/services/palette_service.dart';
 import '../core/theme/kinly_palette.dart';
 
 class PaletteController extends ChangeNotifier {
@@ -9,19 +8,15 @@ class PaletteController extends ChangeNotifier {
   KinlyPalette get palette => _palette;
 
   Future<void> load() async {
-    final loaded = await PaletteService.instance.load();
-    if (loaded.id != _palette.id) {
-      _palette = loaded;
+    // Classic only — palette switching retired.
+    if (_palette.id != KinlyPalette.classic.id) {
+      _palette = KinlyPalette.classic;
       notifyListeners();
     }
   }
 
   Future<void> select(String paletteId) async {
-    final next = KinlyPalette.byId(paletteId);
-    if (next.id == _palette.id) return;
-    _palette = next;
-    notifyListeners();
-    await PaletteService.instance.save(next.id);
+    // No-op: Classic only.
   }
 }
 
