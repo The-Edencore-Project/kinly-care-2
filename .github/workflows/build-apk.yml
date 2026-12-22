@@ -5,6 +5,15 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
   workflow_call:
+    secrets:
+      KEYSTORE_BASE64:
+        required: true
+      KEYSTORE_PASSWORD:
+        required: true
+      KEY_ALIAS:
+        required: true
+      KEY_PASSWORD:
+        required: true
 
 jobs:
   build:
@@ -30,10 +39,36 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Generate Android scaffold and configure permissions
+      - name: Check signing secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          for v in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!v}" ]; then
+              echo "::error::Missing secret: $v"
+              exit 1
+            fi
+          done
+
+      - name: Generate scaffold, permissions, signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           flutter create --platforms=android --org com.kinlycare --project-name kinly_care /tmp/scaffold
           cp -r /tmp/scaffold/android ./android
+          echo "$KEYSTORE_BASE64" | base64 -d > android/app/upload-keystore.jks
+          cat > android/key.properties <<EOF
+          storePassword=$KEYSTORE_PASSWORD
+          keyPassword=$KEY_PASSWORD
+          keyAlias=$KEY_ALIAS
+          storeFile=upload-keystore.jks
+          EOF
           python3 - <<'PY'
           from pathlib import Path
 
@@ -49,27 +84,89 @@ jobs:
           )
           if 'android.permission.INTERNET' not in s:
               s = s.replace('<application', perms + '    <application', 1)
+
+          impeller = (
+              '        <meta-data\n'
+              '            android:name="io.flutter.embedding.android.EnableImpeller"\n'
+              '            android:value="false"/>\n'
+          )
+          if 'EnableImpeller' not in s:
+              s = s.replace('</application>', impeller + '    </application>', 1)
           manifest.write_text(s)
 
           kts = Path("android/app/build.gradle.kts")
           groovy = Path("android/app/build.gradle")
-          if kts.exists():
-              g = kts.read_text()
-              g = g.replace("minSdk = flutter.minSdkVersion", "minSdk = 23")
-              kts.write_text(g)
-          elif groovy.exists():
+
+          if groovy.exists():
               g = groovy.read_text()
               g = g.replace("minSdkVersion flutter.minSdkVersion", "minSdkVersion 23")
               g = g.replace("minSdkVersion = flutter.minSdkVersion", "minSdkVersion = 23")
+              g = g.replace("minSdk = flutter.minSdkVersion", "minSdk = 23")
+
+              header = (
+                  "import java.util.Properties\n"
+                  "import java.io.FileInputStream\n\n"
+                  "def keystoreProperties = new Properties()\n"
+                  "def keystorePropertiesFile = rootProject.file('key.properties')\n"
+                  "if (keystorePropertiesFile.exists()) {\n"
+                  "    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))\n"
+                  "}\n\n"
+              )
+              if "keystoreProperties" not in g:
+                  g = header + g
+
+              signing = (
+                  "    signingConfigs {\n"
+                  "        release {\n"
+                  "            keyAlias keystoreProperties['keyAlias']\n"
+                  "            keyPassword keystoreProperties['keyPassword']\n"
+                  "            storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null\n"
+                  "            storePassword keystoreProperties['storePassword']\n"
+                  "        }\n"
+                  "    }\n"
+              )
+              if "signingConfigs" not in g:
+                  g = g.replace("    buildTypes {", signing + "\n    buildTypes {", 1)
+
+              g = g.replace("signingConfig = signingConfigs.debug", "signingConfig = signingConfigs.release")
+              g = g.replace("signingConfig signingConfigs.debug", "signingConfig signingConfigs.release")
               groovy.write_text(g)
+          elif kts.exists():
+              g = kts.read_text()
+              g = g.replace("minSdk = flutter.minSdkVersion", "minSdk = 23")
+              if "java.util.Properties" not in g:
+                  g = "import java.util.Properties\nimport java.io.FileInputStream\n\n" + g
+              kp = (
+                  "val keystoreProperties = Properties()\n"
+                  "val keystorePropertiesFile = rootProject.file(\"key.properties\")\n"
+                  "if (keystorePropertiesFile.exists()) {\n"
+                  "    keystoreProperties.load(FileInputStream(keystorePropertiesFile))\n"
+                  "}\n\n"
+              )
+              if "keystoreProperties" not in g:
+                  g = g.replace("android {", kp + "android {", 1)
+              signing = (
+                  "    signingConfigs {\n"
+                  "        create(\"release\") {\n"
+                  "            keyAlias = keystoreProperties[\"keyAlias\"] as String\n"
+                  "            keyPassword = keystoreProperties[\"keyPassword\"] as String\n"
+                  "            storeFile = file(keystoreProperties[\"storeFile\"] as String)\n"
+                  "            storePassword = keystoreProperties[\"storePassword\"] as String\n"
+                  "        }\n"
+                  "    }\n"
+              )
+              if "signingConfigs" not in g:
+                  g = g.replace("    buildTypes {", signing + "\n    buildTypes {", 1)
+              g = g.replace('signingConfig = signingConfigs.getByName("debug")', 'signingConfig = signingConfigs.getByName("release")')
+              kts.write_text(g)
           else:
-              raise SystemExit("No app-level Gradle file found")
+              raise SystemExit("No Gradle file found")
           PY
 
       - run: flutter pub get
-      - run: flutter build apk --debug
+      - run: flutter build apk --release
 
       - uses: actions/upload-artifact@v4
         with:
           name: kinly-care-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          path: build/app/outputs/flutter-apk/app-release.apk
