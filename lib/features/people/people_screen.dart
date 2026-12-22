@@ -15,7 +15,6 @@ import '../invite_code/pairing_sheet.dart';
 import '../invite_code/webrtc_pairing_sheet.dart';
 import '../welcome/welcome_screen.dart';
 import 'edit_profile_sheet.dart';
-import 'palette_picker_sheet.dart';
 
 class PeopleScreen extends StatefulWidget {
   final String circleCode;
@@ -111,13 +110,6 @@ class _PeopleScreenState extends State<PeopleScreen> {
       builder: (_) => EditProfileSheet(member: member),
     );
     if (updated != null) await _load();
-  }
-
-  Future<void> _openColours() async {
-    await showModalBottomSheet<void>(
-      context: context,
-      builder: (_) => const PalettePickerSheet(),
-    );
   }
 
   Future<void> _leaveCircle() async {
@@ -262,12 +254,6 @@ class _PeopleScreenState extends State<PeopleScreen> {
             label: 'Edit my name & avatar',
             variant: KinlyButtonVariant.outlined,
             onPressed: _current == null ? null : _editProfile,
-          ),
-          const SizedBox(height: KinlyDimensions.space2),
-          KinlyButton(
-            label: 'Change Colours',
-            variant: KinlyButtonVariant.outlined,
-            onPressed: _openColours,
           ),
           const SizedBox(height: KinlyDimensions.space2),
           KinlyButton(
