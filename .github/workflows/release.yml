@@ -11,6 +11,7 @@ permissions:
 jobs:
   build:
     uses: ./.github/workflows/build-apk.yml
+    secrets: inherit
 
   release:
     needs: build
@@ -21,7 +22,7 @@ jobs:
           name: kinly-care-apk
           path: dist
 
-      - run: mv dist/app-debug.apk "dist/kinly-care-${GITHUB_REF_NAME}.apk"
+      - run: mv dist/app-release.apk "dist/kinly-care-${GITHUB_REF_NAME}.apk"
 
       - uses: softprops/action-gh-release@v2
         with:
